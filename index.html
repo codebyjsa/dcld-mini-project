@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatic Door Locker | SR Flip-Flop Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <main class="container">
+        <header>
+            <h1>Automatic Door Locker</h1>
+            <p class="subtitle">SR Flip-Flop Digital Logic Simulation</p>
+        </header>
+
+        <div class="simulation-grid">
+            <!-- Door Visualizer -->
+            <div class="card door-panel">
+                <h2>Door Status</h2>
+                <div class="door-container">
+                    <div class="door-frame">
+                        <div class="door" id="door">
+                            <div class="handle"></div>
+                            <div class="lock-icon" id="lockIcon">
+                                <svg viewBox="0 0 24 24" width="48" height="48">
+                                    <path
+                                        d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 6c1.13 0 2 .87 2 2v2h-4V8c0-1.13.87-2 2-2z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="status-text" id="statusText">DOOR UNLOCKED</div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="card control-panel">
+                <h2>Control Logic</h2>
+
+                <div class="logic-diagram">
+                    <div class="input-group">
+                        <button id="btnSet" class="logic-btn set-btn">
+                            <span class="btn-label">SET (S)</span>
+                            <span class="btn-desc">Lock Door</span>
+                        </button>
+                        <div class="wire wire-s"></div>
+                    </div>
+
+                    <div class="flip-flop-box">
+                        <div class="ff-label">SR Latch</div>
+                        <div class="ff-state">Q = <span id="qValue">0</span></div>
+                    </div>
+
+                    <div class="input-group">
+                        <button id="btnReset" class="logic-btn reset-btn">
+                            <span class="btn-label">RESET (R)</span>
+                            <span class="btn-desc">Unlock Door</span>
+                        </button>
+                        <div class="wire wire-r"></div>
+                    </div>
+                </div>
+
+                <div class="led-indicators">
+                    <div class="led-group">
+                        <div class="led red-led" id="ledRed"></div>
+                        <span>LOCKED (Q=1)</span>
+                    </div>
+                    <div class="led-group">
+                        <div class="led green-led active" id="ledGreen"></div>
+                        <span>UNLOCKED (Q=0)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Truth Table -->
+        <div class="card truth-table-panel">
+            <h3>Logic Truth Table</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>S (Set)</th>
+                        <th>R (Reset)</th>
+                        <th>Q (Next State)</th>
+                        <th>Door Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="row-lock">
+                        <td>1</td>
+                        <td>0</td>
+                        <td>1</td>
+                        <td>Locked</td>
+                    </tr>
+                    <tr id="row-unlock">
+                        <td>0</td>
+                        <td>1</td>
+                        <td>0</td>
+                        <td>Unlocked</td>
+                    </tr>
+                    <tr id="row-hold">
+                        <td>0</td>
+                        <td>0</td>
+                        <td>Q (Prev)</td>
+                        <td>No Change</td>
+                    </tr>
+                    <tr class="invalid">
+                        <td>1</td>
+                        <td>1</td>
+                        <td>Invalid</td>
+                        <td>Not Used</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>DCLD Mini Project Simulation</p>
+            <p class="contributors">Made by: Jasdeep Singh (243556) & Jai Kishan Soni (2435551)</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
